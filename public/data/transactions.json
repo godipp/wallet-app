@@ -1,0 +1,252 @@
+{
+  "cardLimit": 1500,
+  "cardBalance": 17.30,
+  "transactions": [
+    {
+      "id": "14",
+      "type": "Credit",
+      "amount": 8.99,
+      "name": "Netflix",
+      "description": "Subscription",
+      "date": "2025-10-23T09:00:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "tv",
+      "createdAt": "2025-10-23T09:00:00Z",
+      "updatedAt": "2025-10-23T09:00:00Z",
+      "status": "completed",
+      "category": "Entertainment"
+    },
+    {
+      "id": "8",
+      "type": "Credit",
+      "amount": 12.50,
+      "name": "Starbucks",
+      "description": "Coffee purchase",
+      "date": "2025-10-21T08:30:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "coffee",
+      "createdAt": "2025-10-21T08:30:00Z",
+      "updatedAt": "2025-10-21T08:30:00Z",
+      "status": "completed",
+      "category": "Food & Drink",
+      "location": {
+        "city": "Austin",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "9",
+      "type": "Credit",
+      "amount": 45.99,
+      "name": "Amazon",
+      "description": "Online purchase",
+      "date": "2025-10-20T14:15:00Z",
+      "pending": true,
+      "authorizedUser": null,
+      "icon": "shopping-bag",
+      "createdAt": "2025-10-20T14:15:00Z",
+      "updatedAt": "2025-10-20T14:15:00Z",
+      "status": "pending",
+      "category": "Online Shopping",
+      "location": {
+        "city": "Austin",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "10",
+      "type": "Credit",
+      "amount": 28.75,
+      "name": "Shell",
+      "description": "Gas station",
+      "date": "2025-10-19T16:45:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "gas-pump",
+      "createdAt": "2025-10-19T16:45:00Z",
+      "updatedAt": "2025-10-19T16:45:00Z",
+      "status": "completed",
+      "category": "Transportation",
+      "location": {
+        "city": "Austin",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "11",
+      "type": "Payment",
+      "amount": 150.00,
+      "name": "Payment",
+      "description": "JPMorgan Chase Bank National Association",
+      "date": "2025-10-18T10:20:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "credit-card",
+      "createdAt": "2025-10-18T10:20:00Z",
+      "updatedAt": "2025-10-18T10:20:00Z",
+      "status": "completed",
+      "category": "Banking"
+    },
+    {
+      "id": "12",
+      "type": "Credit",
+      "amount": 89.99,
+      "name": "Best Buy",
+      "description": "Electronics store",
+      "date": "2025-10-17T13:30:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "laptop",
+      "createdAt": "2025-10-17T13:30:00Z",
+      "updatedAt": "2025-10-17T13:30:00Z",
+      "status": "completed",
+      "category": "Electronics",
+      "location": {
+        "city": "Austin",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "13",
+      "type": "Credit",
+      "amount": 15.25,
+      "name": "Chipotle",
+      "description": "Restaurant",
+      "date": "2025-10-16T12:00:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "utensils",
+      "createdAt": "2025-10-16T12:00:00Z",
+      "updatedAt": "2025-10-16T12:00:00Z",
+      "status": "completed",
+      "category": "Food & Drink",
+      "location": {
+        "city": "Austin",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "1",
+      "type": "Credit",
+      "amount": 14.06,
+      "name": "Apple",
+      "description": "Apple Store purchase",
+      "date": "2024-01-22T10:30:00Z",
+      "pending": true,
+      "authorizedUser": "Diana",
+      "icon": "shopping-cart",
+      "createdAt": "2024-01-22T10:30:00Z",
+      "updatedAt": "2024-01-22T10:30:00Z",
+      "status": "pending",
+      "category": "Technology",
+      "location": {
+        "city": "Austin",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "2",
+      "type": "Payment",
+      "amount": 174.00,
+      "name": "Payment",
+      "description": "JPMorgan Chase Bank National Association",
+      "date": "2024-01-21T09:15:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "credit-card",
+      "createdAt": "2024-01-21T09:15:00Z",
+      "updatedAt": "2024-01-21T09:15:00Z",
+      "status": "completed",
+      "category": "Banking"
+    },
+    {
+      "id": "3",
+      "type": "Credit",
+      "amount": 3.24,
+      "name": "Apple",
+      "description": "Apple Store purchase",
+      "date": "2024-01-20T14:22:00Z",
+      "pending": false,
+      "authorizedUser": "Diana",
+      "icon": "shopping-cart",
+      "createdAt": "2024-01-20T14:22:00Z",
+      "updatedAt": "2024-01-20T14:22:00Z",
+      "status": "completed",
+      "category": "Technology",
+      "location": {
+        "city": "Austin",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "4",
+      "type": "Credit",
+      "amount": 21.61,
+      "name": "IKEA",
+      "description": "Round Rock, TX",
+      "date": "2024-01-19T08:45:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "shopping-cart",
+      "createdAt": "2024-01-19T08:45:00Z",
+      "updatedAt": "2024-01-19T08:45:00Z",
+      "status": "completed",
+      "category": "Home & Garden",
+      "location": {
+        "city": "Round Rock",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "5",
+      "type": "Credit",
+      "amount": 73.58,
+      "name": "Target",
+      "description": "Cedar Park, TX",
+      "date": "2024-01-18T16:30:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "store",
+      "createdAt": "2024-01-18T16:30:00Z",
+      "updatedAt": "2024-01-18T16:30:00Z",
+      "status": "completed",
+      "category": "Retail",
+      "location": {
+        "city": "Cedar Park",
+        "state": "TX"
+      }
+    },
+    {
+      "id": "6",
+      "type": "Payment",
+      "amount": 99.71,
+      "name": "Payment",
+      "description": "JPMorgan Chase Bank National Association",
+      "date": "2024-01-17T12:15:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "credit-card",
+      "createdAt": "2024-01-17T12:15:00Z",
+      "updatedAt": "2024-01-17T12:15:00Z",
+      "status": "completed",
+      "category": "Banking"
+    },
+    {
+      "id": "7",
+      "type": "Payment",
+      "amount": 73.58,
+      "name": "Payment",
+      "description": "JPMorgan Chase Bank National Association",
+      "date": "2024-01-16T18:20:00Z",
+      "pending": false,
+      "authorizedUser": null,
+      "icon": "bank",
+      "createdAt": "2024-01-16T18:20:00Z",
+      "updatedAt": "2024-01-16T18:20:00Z",
+      "status": "completed",
+      "category": "Banking"
+    }
+  ]
+}
