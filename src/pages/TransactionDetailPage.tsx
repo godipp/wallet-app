@@ -1,8 +1,9 @@
-import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { Transaction } from '../types';
-import { TransactionDetail } from '../components/features/TransactionDetail';
-import { ErrorBoundary } from '../components/ui/ErrorBoundary';
+import React from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+
+import { Transaction } from "../types";
+import { TransactionDetail } from "../components/features/TransactionDetail";
+import { ErrorBoundary } from "../components/ui/ErrorBoundary";
 
 const TransactionDetailPage: React.FC = () => {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ const TransactionDetailPage: React.FC = () => {
         <div className="text-center">
           <p className="text-red-600 mb-4">Transaction not found</p>
           <button
-            onClick={() => navigate('/')}
+            onClick={() => navigate("/")}
             className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
           >
             Go Back

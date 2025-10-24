@@ -1,9 +1,9 @@
-import { WalletData, ApiResponse, ApiError } from '../types';
+import { WalletData, ApiResponse, ApiError } from "../types";
 
 class ApiService {
   private baseUrl: string;
 
-  constructor(baseUrl: string = '') {
+  constructor(baseUrl: string = "") {
     this.baseUrl = baseUrl;
   }
 
@@ -11,8 +11,8 @@ class ApiService {
     if (!response.ok) {
       const error: ApiError = {
         message: `HTTP error! status: ${response.status}`,
-        code: 'HTTP_ERROR',
-        status: response.status
+        code: "HTTP_ERROR",
+        status: response.status,
       };
       throw error;
     }
@@ -21,9 +21,9 @@ class ApiService {
       return await response.json();
     } catch (err) {
       const error: ApiError = {
-        message: 'Failed to parse JSON response',
-        code: 'PARSE_ERROR',
-        status: response.status
+        message: "Failed to parse JSON response",
+        code: "PARSE_ERROR",
+        status: response.status,
       };
       throw error;
     }

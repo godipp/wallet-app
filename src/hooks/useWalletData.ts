@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
-import { WalletData, ApiError } from '../types';
+import { useState, useEffect, useCallback } from "react";
+
+import { WalletData, ApiError } from "../types";
 
 interface UseWalletDataReturn {
   data: WalletData | null;
@@ -17,22 +18,22 @@ export const useWalletData = (): UseWalletDataReturn => {
     try {
       setLoading(true);
       setError(null);
-      
-      const response = await fetch('/data/transactions.json');
+
+      const response = await fetch("/data/transactions.json");
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
+
       const walletData: WalletData = await response.json();
       setData(walletData);
     } catch (err) {
       const apiError: ApiError = {
-        message: err instanceof Error ? err.message : 'Unknown error occurred',
-        code: 'FETCH_ERROR',
-        status: 500
+        message: err instanceof Error ? err.message : "Unknown error occurred",
+        code: "FETCH_ERROR",
+        status: 500,
       };
       setError(apiError);
-      console.error('Error fetching wallet data:', err);
+      console.error("Error fetching wallet data:", err);
     } finally {
       setLoading(false);
     }
@@ -46,6 +47,6 @@ export const useWalletData = (): UseWalletDataReturn => {
     data,
     loading,
     error,
-    refetch: fetchData
+    refetch: fetchData,
   };
 };

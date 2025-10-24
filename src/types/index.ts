@@ -6,8 +6,8 @@ export interface BaseEntity {
 }
 
 // Transaction types
-export type TransactionType = 'Credit' | 'Payment';
-export type TransactionStatus = 'pending' | 'completed' | 'failed';
+export type TransactionType = "Credit" | "Payment";
+export type TransactionStatus = "pending" | "completed" | "failed";
 
 export interface Transaction extends BaseEntity {
   type: TransactionType;
@@ -85,8 +85,8 @@ export interface UseTransactionsReturn {
 }
 
 export interface TransactionFilters {
-  type: 'all' | TransactionType;
-  dateRange: 'week' | 'month' | 'year' | 'all';
+  type: "all" | TransactionType;
+  dateRange: "week" | "month" | "year" | "all";
   amount: {
     min: number;
     max: number;

@@ -1,12 +1,13 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Transaction } from '../../types';
-import { formatAmount } from '../../utils/pointsCalculator';
-import { getIcon } from '../../config/icons';
-import { getPaymentMethod, getStatusColor } from '../../utils/transactionUtils';
-import { ROUTES } from '../../config/constants';
-import { TransactionItem } from '../ui/TransactionItem';
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+import { Transaction } from "../../types";
+import { formatAmount } from "../../utils/pointsCalculator";
+import { TransactionItem } from "../ui/TransactionItem";
+
+import { getIcon } from "../../config/icons";
+import { ROUTES } from "../../config/constants";
 
 interface TransactionDetailProps {
   transaction: Transaction;
@@ -19,38 +20,37 @@ interface TransactionDetailItem {
   valueClassName?: string;
 }
 
-export const TransactionDetail: React.FC<TransactionDetailProps> = ({ transaction }) => {
+export const TransactionDetail: React.FC<TransactionDetailProps> = ({
+  transaction,
+}) => {
   const navigate = useNavigate();
-
 
   const formatFullDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleString('en-US', {
-      month: 'numeric',
-      day: 'numeric',
-      year: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit'
+    return date.toLocaleString("en-US", {
+      month: "numeric",
+      day: "numeric",
+      year: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
   // Define transaction details array for iteration
   const transactionDetails: TransactionDetailItem[] = [
     {
-      label: 'Status:',
-      value: (
-        transaction.pending ? 'Pending' : 'Completed'
-      )
+      label: "Status:",
+      value: transaction.pending ? "Pending" : "Completed",
     },
     {
       value: transaction.description,
-      valueClassName: 'font-normal text-gray-400'
+      valueClassName: "font-normal text-gray-400",
     },
     {
-      label: 'Total',
+      label: "Total",
       value: formatAmount(transaction.amount, transaction.type),
-      valueClassName: 'ml-auto'
-    }
+      valueClassName: "ml-auto",
+    },
   ];
 
   return (
@@ -58,11 +58,14 @@ export const TransactionDetail: React.FC<TransactionDetailProps> = ({ transactio
       <div className="max-w-md mx-auto min-h-screen">
         {/* Header */}
         <div className="flex items-center">
-          <button 
+          <button
             onClick={() => navigate(ROUTES.home)}
             className="mr-4 p-2 hover:bg-gray-100 rounded-full transition-colors"
           >
-            <FontAwesomeIcon icon={getIcon('chevron-left')} className="text-blue-600" />
+            <FontAwesomeIcon
+              icon={getIcon("chevron-left")}
+              className="text-blue-600"
+            />
           </button>
         </div>
 
@@ -73,9 +76,7 @@ export const TransactionDetail: React.FC<TransactionDetailProps> = ({ transactio
             <div className="text-5xl font-bold text-gray-900 mb-2">
               {formatAmount(transaction.amount, transaction.type)}
             </div>
-            <div className="text-sm text-gray-400">
-              {transaction.name}
-            </div>
+            <div className="text-sm text-gray-400">{transaction.name}</div>
             <div className="text-sm text-gray-400">
               {formatFullDate(transaction.date)}
             </div>
@@ -89,8 +90,12 @@ export const TransactionDetail: React.FC<TransactionDetailProps> = ({ transactio
                   key={index}
                   label={detail.label}
                   value={detail.value}
-                  {...(detail.labelClassName && { labelClassName: detail.labelClassName })}
-                  {...(detail.valueClassName && { valueClassName: detail.valueClassName })}
+                  {...(detail.labelClassName && {
+                    labelClassName: detail.labelClassName,
+                  })}
+                  {...(detail.valueClassName && {
+                    valueClassName: detail.valueClassName,
+                  })}
                 />
               ))}
             </div>

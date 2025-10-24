@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface TransactionItemProps {
   label?: string;
@@ -8,19 +8,17 @@ interface TransactionItemProps {
   labelClassName?: string;
 }
 
-export const TransactionItem: React.FC<TransactionItemProps> = ({ 
-  label, 
+export const TransactionItem: React.FC<TransactionItemProps> = ({
+  label,
   value,
-  className = '',
-  valueClassName = '',
-  labelClassName = ''
+  className = "",
+  valueClassName = "",
+  labelClassName = "",
 }) => {
   return (
     <div className={`flex text-sm font-bold ${className}`}>
       {label && <span className={labelClassName + " mr-1"}>{label}</span>}
-      <span className={valueClassName}>
-        {value}
-      </span>
+      <span className={valueClassName}>{value}</span>
     </div>
   );
 };
