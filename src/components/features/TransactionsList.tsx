@@ -30,8 +30,8 @@ export const TransactionsList: React.FC<TransactionsListProps> = memo(({ walletD
     <div className="min-h-screen">
       <div className="max-w-md mx-auto min-h-screen">
         <div className="px-6 py-6 space-y-6">
-          <div className='flex [&>*]:w-1/2 h-[180px]'>
-            <div className='flex-col [&>*]:h-1/2 [&>*:first-child]:mb-1 [&>*:last-child]:mt-1 mr-1'>
+          <div className='flex [&>*]:w-1/2 h-[180px] min-h-fit'>
+            <div className='flex-col [&>*]:h-1/2 [&>*:first-child]:mb-2 min-h-fit [&>*:last-child]:mt-2 mr-2'>
               <CardBalance 
                 cardLimit={walletData.cardLimit}
                 cardBalance={walletData.cardBalance}

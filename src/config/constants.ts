@@ -8,12 +8,6 @@ export const APP_CONFIG = {
 export const TRANSACTION_CONFIG = {
   // Cashback percentage
   cashbackPercentage: '3%',
-  
-  // Date formatting
-  dateFormat: {
-    recentDays: 7,
-    yesterdayText: 'Yesterday'
-  }
 } as const;
 
 export const ROUTES = {

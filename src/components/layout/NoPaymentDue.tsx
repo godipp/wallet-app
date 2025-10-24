@@ -7,10 +7,10 @@ export const NoPaymentDue: React.FC = () => {
     <div className="bg-white flex flex-col rounded-lg p-2 shadow-sm border border-gray-100">
       <div className="flex items-center space-x-4">
         <div className="flex-1">
-          <h3 className="text-sm text-gray-900 mb-1">
+          <h3 className="text-sm text-gray-900">
             No Payment Due
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-400">
             You've paid your September balance.
           </p>
         </div>

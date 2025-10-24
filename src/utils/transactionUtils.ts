@@ -1,6 +1,7 @@
 import { Transaction } from '../types';
 import { TRANSACTION_CONFIG } from '../config/constants';
 import { getStatusColor as getStatusColorFromColors } from '../config/colors';
+import { formatDate } from './pointsCalculator';
 
 export const getTransactionDescription = (transaction: Transaction): string => {
   if (transaction.type === 'Payment') {
@@ -8,8 +9,13 @@ export const getTransactionDescription = (transaction: Transaction): string => {
   }
   
   const pendingText = transaction.pending ? 'Pending - ' : '';
-  const userText = transaction.authorizedUser ? ` ${transaction.authorizedUser}` : '';
-  return `${pendingText}Card Number Used${userText}`;
+  return `${pendingText}Card Number Used`;
+};
+
+export const getTransactionDate = (transaction: Transaction): string => {
+  const userText = transaction.authorizedUser ? ` ${transaction.authorizedUser} - ` : '';
+  const dateText = formatDate(transaction.date);
+  return `${userText}${dateText}`;
 };
 
 export const getPaymentMethod = (transaction: Transaction): string => {

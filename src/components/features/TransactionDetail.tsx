@@ -12,6 +12,13 @@ interface TransactionDetailProps {
   transaction: Transaction;
 }
 
+interface TransactionDetailItem {
+  label?: string;
+  value: string | React.ReactNode;
+  labelClassName?: string;
+  valueClassName?: string;
+}
+
 export const TransactionDetail: React.FC<TransactionDetailProps> = ({ transaction }) => {
   const navigate = useNavigate();
 
@@ -28,62 +35,27 @@ export const TransactionDetail: React.FC<TransactionDetailProps> = ({ transactio
   };
 
   // Define transaction details array for iteration
-  const transactionDetails = [
+  const transactionDetails: TransactionDetailItem[] = [
     {
-      label: 'Transaction ID',
-      value: transaction.id
-    },
-    {
-      label: 'Type',
-      value: transaction.type
-    },
-    {
-      label: 'Amount',
-      value: `$${transaction.amount.toFixed(2)}`
-    },
-    {
-      label: 'Merchant',
-      value: transaction.name
-    },
-    {
-      label: 'Description',
-      value: transaction.description
-    },
-    {
-      label: 'Date & Time',
+      label: 'Status:',
       value: (
-        <span className="text-sm">
-          {formatFullDate(transaction.date)}
-        </span>
+        transaction.pending ? 'Pending' : 'Completed'
       )
     },
     {
-      label: 'Status',
-      value: (
-        <span 
-          className="font-semibold"
-          style={{ color: getStatusColor(transaction.pending) }}
-        >
-          {transaction.pending ? 'Pending' : 'Completed'}
-        </span>
-      )
+      value: transaction.description,
+      valueClassName: 'font-normal text-gray-400'
     },
     {
-      label: 'Payment Method',
-      value: getPaymentMethod(transaction)
-    },
-    {
-      label: 'Authorized User',
-      value: transaction.authorizedUser || 'Not specified',
-      valueClassName: transaction.authorizedUser 
-        ? 'font-medium text-gray-900 text-right max-w-xs' 
-        : 'font-medium text-gray-500 text-right max-w-xs'
+      label: 'Total',
+      value: formatAmount(transaction.amount, transaction.type),
+      valueClassName: 'ml-auto'
     }
   ];
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-md mx-auto bg-white min-h-screen">
+      <div className="max-w-md mx-auto min-h-screen">
         {/* Header */}
         <div className="flex items-center">
           <button 
@@ -101,7 +73,7 @@ export const TransactionDetail: React.FC<TransactionDetailProps> = ({ transactio
             <div className="text-5xl font-bold text-gray-900 mb-2">
               {formatAmount(transaction.amount, transaction.type)}
             </div>
-            <div className="text-lg text-gray-600 mb-1">
+            <div className="text-sm text-gray-400">
               {transaction.name}
             </div>
             <div className="text-sm text-gray-400">
@@ -110,14 +82,15 @@ export const TransactionDetail: React.FC<TransactionDetailProps> = ({ transactio
           </div>
 
           {/* Detailed Transaction Information */}
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-            <div className="space-y-4">
+          <div className="bg-white rounded-lg px-4 py-2 shadow-sm border border-gray-100">
+            <div className="[&>*:last-child]:border-t [&>*:last-child]:border-gray-200 [&>*:last-child]:mt-2 [&>*:last-child]:pt-2">
               {transactionDetails.map((detail, index) => (
                 <TransactionItem
                   key={index}
                   label={detail.label}
                   value={detail.value}
-                  valueClassName={detail.valueClassName}
+                  {...(detail.labelClassName && { labelClassName: detail.labelClassName })}
+                  {...(detail.valueClassName && { valueClassName: detail.valueClassName })}
                 />
               ))}
             </div>

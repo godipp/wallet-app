@@ -5,7 +5,7 @@ import { formatDate, formatAmount } from '../../utils/pointsCalculator';
 import { getIcon } from '../../config/icons';
 import { getTransactionColor } from '../../config/colors';
 import { getIconBgColor } from '../../utils/colorUtils';
-import { getTransactionDescription, getTransactionTooltip, shouldShowCashback } from '../../utils/transactionUtils';
+import { getTransactionDescription, getTransactionTooltip, getTransactionDate, shouldShowCashback } from '../../utils/transactionUtils';
 import { TRANSACTION_CONFIG } from '../../config/constants';
 
 export const TransactionCard: React.FC<TransactionCardProps> = memo(({ 
@@ -40,7 +40,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = memo(({
             {getTransactionDescription(transaction)}
           </p>
           <p className="text-sm text-gray-400 truncate">
-            {formatDate(transaction.date)}
+            {getTransactionDate(transaction)}
           </p>
         </div>
         
@@ -55,7 +55,7 @@ export const TransactionCard: React.FC<TransactionCardProps> = memo(({
             </span>
           </div>
           {shouldShowCashback(transaction) && (
-            <span className="text-xs text-gray-400 bg-gray-100 px-1 py-[1px] rounded">
+            <span className="text-xs text-gray-400 bg-gray-100 px-1 rounded">
               {TRANSACTION_CONFIG.cashbackPercentage}
             </span>
           )}

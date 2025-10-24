@@ -1,9 +1,8 @@
 import React from 'react';
 
 interface TransactionItemProps {
-  label: string;
+  label?: string;
   value: string | React.ReactNode;
-  isLast?: boolean;
   className?: string;
   valueClassName?: string;
   labelClassName?: string;
@@ -11,15 +10,14 @@ interface TransactionItemProps {
 
 export const TransactionItem: React.FC<TransactionItemProps> = ({ 
   label, 
-  value, 
-  isLast = false,
+  value,
   className = '',
-  valueClassName = 'font-medium text-gray-900 text-right max-w-xs',
-  labelClassName = 'text-gray-600'
+  valueClassName = '',
+  labelClassName = ''
 }) => {
   return (
-    <div className={`flex justify-between items-center py-3 [last-child]:border-b border-gray-100' : ''} ${className}`}>
-      <span className={labelClassName}>{label}</span>
+    <div className={`flex text-sm font-bold ${className}`}>
+      {label && <span className={labelClassName + " mr-1"}>{label}</span>}
       <span className={valueClassName}>
         {value}
       </span>
